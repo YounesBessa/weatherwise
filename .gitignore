@@ -34,3 +34,9 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# Local env, dependencies and OS files
+Thumbs.db
+*.log
+.env.production
+.env.development
