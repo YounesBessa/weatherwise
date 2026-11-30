@@ -1,9 +1,8 @@
-import {toast} from 'react-toastify'
 import {useState} from 'react'
 import {RxCross1} from 'react-icons/rx'
 import { passUpdate } from '../action/user'
 import { useRouter } from 'next/router'
-// import {error , successAlert} from '../nextToast/toast'
+import {error , successAlert} from '../nextToast/toast'
 
 function PasswordEdit({setPasswordModel, id}) {
   
@@ -20,7 +19,13 @@ function PasswordEdit({setPasswordModel, id}) {
     const updatePass = async(e)=>{
         e.preventDefault();
       const res =  await passUpdate(password, id)
-      router.push('/')
+      if(res?.success){
+        successAlert(res)
+        setPasswordModel(false)
+        router.push('/')
+      }else{
+        error(res)
+      }
     }
 
   return (
@@ -36,7 +41,7 @@ function PasswordEdit({setPasswordModel, id}) {
                   onChange={inputHandel} 
                   type="password" placeholder="Old Password"  
                   name="password"
-                  value={password.userpassword}
+                  value={password.password}
                   required
                   />
               </div>
@@ -47,7 +52,8 @@ function PasswordEdit({setPasswordModel, id}) {
                   onChange={inputHandel} 
                   type="password" placeholder="New Password"  
                   name="newPassword"
-                  value={password.userpassword}
+                  value={password.newPassword}
+                  minLength={6}
                   required
                   />
               </div>

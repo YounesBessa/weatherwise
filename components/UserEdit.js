@@ -1,11 +1,10 @@
 import {useState} from 'react'
 import {RxCross1} from 'react-icons/rx'
 import { userUpdate } from '../action/user'
-import { useRouter } from 'next/router'
+import { error, successAlert } from '../nextToast/toast'
 
-function UserEdit({userName, setUserModel, id}) {
+function UserEdit({userName, setUserModel, id, onUpdated}) {
   
-    const router = useRouter();
     const [user , setUser] = useState({userName: ''})
 
     const inputHandel = (e) =>{
@@ -18,8 +17,14 @@ function UserEdit({userName, setUserModel, id}) {
 
     const updateUser = async(e)=>{
         e.preventDefault();
-        await userUpdate(user, id)
-        router.push('/')
+        const res = await userUpdate(user, id)
+        if(res?.success){
+          successAlert(res)
+          onUpdated?.(user.userName)
+          setUserModel(false)
+        }else{
+          error(res)
+        }
         
     }
 

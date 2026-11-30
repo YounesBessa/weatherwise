@@ -6,7 +6,6 @@ module.exports = withPWA({
     register: true,
     skipWaiting: true,
     disable: process.env.NODE_ENV === "development",
-    scope: "/app",
     sw: "service-worker.js",
   },
 });

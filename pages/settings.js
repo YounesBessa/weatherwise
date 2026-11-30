@@ -16,7 +16,7 @@ function Settings() {
   const [user, setUser] = useState('')
   const [username, setusername] = useState('')
   const [email, setEmail] = useState('')
-  const {id} = user;
+  const id = user?.id;
 
   const [userModel , setUserModel] = useState(false)
   const [emailModel, setEmailModel] = useState(false)
@@ -27,10 +27,12 @@ function Settings() {
     (async () => {
       try {
         const user = decodedToken();
+        if (!user) return;
         setUser(user);
-  
+
         const data = await findUser(user.id);
-        const { userName, email } = data?.user;
+        if (!data?.user) return;
+        const { userName, email } = data.user;
         setEmail(email);
         setusername(userName);
       } catch (error) {
@@ -43,8 +45,8 @@ function Settings() {
   return (
     <Layout>
       <div className='relative h-[calc(100vh-142px)]  bg-bgBlack text-lightText -mt-[1px]' >
-        {userModel && <UserEdit id={id}  userName={username} setUserModel={setUserModel} /> }
-        {emailModel && <EmailEdit id={id} useremail={email} setEmailModel={setEmailModel} />}
+        {userModel && <UserEdit id={id}  userName={username} setUserModel={setUserModel} onUpdated={setusername} /> }
+        {emailModel && <EmailEdit id={id} useremail={email} setEmailModel={setEmailModel} onUpdated={setEmail} />}
         {passwordModel && <PasswordEdit id={id} setPasswordModel={setPasswordModel} /> }
         {log && <LogOut setLog={setLog} /> }
         <div className='max-w-[500px] md:max-w-[1280px] md:px-10 mx-auto px-5 py-2' >

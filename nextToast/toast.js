@@ -1,7 +1,7 @@
 import {toast} from 'react-toastify'
 
 export const error = (res)=>{
-    toast.error(res.response?.data?.errorMessage, {
+    toast.error(res?.response?.data?.errorMessage || res?.message || 'Something went wrong', {
         position: "top-center",
         autoClose: 3000,
         hideProgressBar: false,

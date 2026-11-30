@@ -1,7 +1,5 @@
 import axios from 'axios';
-
-const URL = 'https://weatherwise-api.hop.sh/api/v1';
-
+import { URL } from './config';
 
 export const forecastWeather = async()=>{
     try{
@@ -16,7 +14,7 @@ export const currentWeather = async()=>{
     try{
         const {data} = await axios.get(`${URL}/current-weather`)
         return data
-        
+
     }catch(error){
         return error
     }

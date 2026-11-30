@@ -1,11 +1,10 @@
 import {useState} from 'react'
 import {RxCross1} from 'react-icons/rx'
 import { userUpdate } from '../action/user'
-import { useRouter } from 'next/router'
+import { error, successAlert } from '../nextToast/toast'
 
-function EmailEdit({useremail, setEmailModel, id}) {
+function EmailEdit({useremail, setEmailModel, id, onUpdated}) {
   
-    const router = useRouter();
     const [email , setEmail] = useState({email: ''})
 
     const inputHandel = (e) =>{
@@ -18,8 +17,14 @@ function EmailEdit({useremail, setEmailModel, id}) {
 
     const update = async(e)=>{
         e.preventDefault();
-        await userUpdate(email, id)
-        router.push('/')
+        const res = await userUpdate(email, id)
+        if(res?.success){
+          successAlert(res)
+          onUpdated?.(email.email)
+          setEmailModel(false)
+        }else{
+          error(res)
+        }
         
     }
 
@@ -36,7 +41,7 @@ function EmailEdit({useremail, setEmailModel, id}) {
                   onChange={inputHandel} 
                   type="email" placeholder={useremail}  
                   name="email"
-                  value={email.useremail}
+                  value={email.email}
                   required
                   />
               </div>

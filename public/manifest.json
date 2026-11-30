@@ -1,6 +1,6 @@
 {
-  "short_name": "WeatherWise App",
-  "name": "Next PWA App - WeatherWise",
+  "short_name": "WeatherWise",
+  "name": "WeatherWise",
   "description": "Weatherwise is a comprehensive smart home climate monitoring app that provides real-time data for temperature, humidity, and light level",
   "icons": [
     {

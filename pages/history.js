@@ -10,11 +10,15 @@ function History() {
 
   const [weather, setWeather] = useState([]);
 
+  // Month of the most recent record (falls back to the current month)
+  const lastRecord = weather?.length ? weather[weather.length - 1] : null;
+  const month = new Date(lastRecord?.createdAt || Date.now()).toLocaleDateString('en-US', { month: 'long' });
+
   useEffect(() => {
     const fetchData = async () => {
       const weatherData = await forecastWeather();
       const mainData = weatherData?.data;
-      setWeather(mainData);
+      setWeather(Array.isArray(mainData) ? mainData : []);
     };
   
     fetchData();
@@ -32,7 +36,7 @@ function History() {
           <div className='flex flex-col mt-5'>
             <div className='flex items-center'>
               <div className='flex-1 flex items-center '>
-                <h2 className='text-base font-semibold border-b-2'>July</h2>
+                <h2 className='text-base font-semibold border-b-2'>{month}</h2>
               </div>
               <div className='w-[160px] md:w-[450px] flex justify-between items-center'>
                 <span><TiWeatherPartlySunny size={27}/></span>
