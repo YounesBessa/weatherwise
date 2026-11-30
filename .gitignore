@@ -43,3 +43,9 @@ yarn-error.log*
 /public/workbox-*.js
 /public/workbox-*.js.map
 /public/fallback-*.js
+
+# Local env, dependencies and OS files
+Thumbs.db
+*.log
+.env.production
+.env.development
