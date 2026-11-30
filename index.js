@@ -1,25 +1,36 @@
-const express = require('express');
 const dotenv = require('dotenv');
+dotenv.config();
+
+const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser')
 
 const databaseConnecte = require('./database/database');
 const routes = require('./routes/index.js')
 
+if(!process.env.SECRET_KEY){
+    console.error('SECRET_KEY is not set, see .env.example');
+    process.exit(1);
+}
+
 const app = express()
 
-dotenv.config();
+// Comma-separated list of front-end origins allowed to call the API (with cookies)
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:3000')
+    .split(',')
+    .map((origin) => origin.trim());
+
 app.use(cors({
-    origin: 'https://client-weatherwise.vercel.app',
+    origin: allowedOrigins,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'HEAD', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Origin', 'X-Requested-With', 'Accept', 'x-client-key', 'x-client-token', 'x-client-secret', 'Authorization'],
+    allowedHeaders: ['Content-Type', 'Origin', 'X-Requested-With', 'Accept', 'x-client-key', 'x-client-token', 'x-client-secret', 'x-api-key', 'Authorization'],
     credentials: true
 }))
 
 app.use(express.json({
     type:['application/json','text/plain','application/x-www-form-urlencoded']
 }));
-app.use(cookieParser("secret"));
+app.use(cookieParser(process.env.COOKIE_SECRET || process.env.SECRET_KEY));
 
 app.use(routes);
 

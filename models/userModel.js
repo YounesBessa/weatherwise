@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const userModel = mongoose.Schema({
     userName: {
         type: String,
-        require: true,
+        required: true,
         min: 3,
         max: 20,
       },
@@ -17,6 +17,7 @@ const userModel = mongoose.Schema({
         type: String,
         required: true,
         min: 8,
+        select: false,
       }
 },{timestamps :true });
 
