@@ -8,6 +8,6 @@
     @apply w-full bg-bgBlack
   }
   .container {
-    @apply max-w-screen-md flex justify-center items-center text-lightText mx-auto px-4
+    @apply max-w-[500px] md:max-w-[1280px] md:px-10 flex justify-center items-center text-lightText mx-auto px-4
   }
 }

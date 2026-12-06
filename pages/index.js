@@ -13,7 +13,7 @@ export default function Home() {
       </Head>
 
       <Layout>
-        <main className='relative h-[calc(100vh-142px)]  bg-bgBlack -mt-[1px]'>
+        <main className='relative h-[calc(100vh-142px)] flex items-center bg-bgBlack -mt-[1px]'>
           <MainHome />
         </main>
       </Layout>

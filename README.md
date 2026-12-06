@@ -12,12 +12,13 @@
 
 WeatherWise is the project I built and presented to a jury to validate my **bachelor's degree** (July 2023). It is a smart-home climate monitoring app: sensors in the home report temperature, humidity and light readings, a REST API stores them, and this web app shows them to the signed-in user.
 
-The project is split into two repositories:
+The project is split into three repositories:
 
 | Repository | Role |
 | --- | --- |
 | **[weatherwise-client](https://github.com/YounesBessa/weatherwise-client)** (this repo) | Next.js PWA used by the end user |
 | [weatherwise-api](https://github.com/YounesBessa/weatherwise-api) | Node.js / Express REST API + MongoDB, receives sensor data and handles accounts |
+| [weatherwise-firmware](https://github.com/YounesBessa/weatherwise-firmware) | Arduino sketch that reads the temperature, humidity and light sensors |
 
 ## Features
 
@@ -48,7 +49,7 @@ The project is split into two repositories:
 - The client only talks to the API. All calls are in [`action/`](action) and use axios, with the base URL taken from `NEXT_PUBLIC_API_URL`.
 - Authentication: `POST /register` and `POST /login` return a JWT. The client stores it and sends it as `Authorization: Bearer <token>` on account routes (`GET /:id`, `PUT /user-update/:id`, `PUT /pass-update/:id`). The client only decodes the token to read the user id and expiry. Only the API verifies the signature.
 - Climate data: the home page calls `GET /current-weather` (latest live reading) and the history page calls `GET /forecast-weather` (last 7 daily summaries). These endpoints are public.
-- The sensor/IoT firmware is **not** part of these repositories. Sensors push their readings to the API (see the [API README](https://github.com/YounesBessa/weatherwise-api#sensor-endpoints)).
+- The sensor code is in [weatherwise-firmware](https://github.com/YounesBessa/weatherwise-firmware). It reads the sensors but does not upload the readings yet, so data reaches the API through its sensor endpoints (see the [API README](https://github.com/YounesBessa/weatherwise-api#sensor-endpoints)).
 
 ## Tech stack
 
@@ -106,7 +107,7 @@ The service worker is disabled in development and generated only by `npm run bui
 
 ## Limitations and known issues
 
-- **No sensor/firmware code here.** Without a device posting readings to the API, the dashboard shows `--` until data is inserted, for example with the `curl` examples in the API README.
+- **The firmware doesn't upload readings yet** (see [weatherwise-firmware](https://github.com/YounesBessa/weatherwise-firmware)). Without a device posting readings to the API, the dashboard shows `--` until data is inserted, for example with the `curl` examples in the API README.
 - The location on the home screen comes from the **visitor's IP address** (via the free [ipapi.co](https://ipapi.co) service). It is not the location of the sensors.
 - The "Terms and Conditions" checkbox on the sign-up form is decorative and is not enforced.
 - The JWT is stored in `localStorage`. That is fine for a student project, but an httpOnly cookie only would be safer against XSS.
