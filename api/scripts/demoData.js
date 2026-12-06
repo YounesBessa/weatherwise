@@ -9,7 +9,8 @@ const DEMO = {
     email: process.env.DEMO_EMAIL || 'demo@example.com',
     password: process.env.DEMO_PASSWORD || 'demo-password',
     userName: 'Camille',
-    home: { name: 'Demo apartment', city: 'Paris', country: 'France', timezone: 'Europe/Paris' },
+    // DEMO_TIMEZONE: time zone of the demo home (e.g. to take daytime screenshots at night).
+    home: { name: 'Demo apartment', city: 'Paris', country: 'France', timezone: process.env.DEMO_TIMEZONE || 'Europe/Paris' },
     deviceName: 'Living room sensor',
     // Fixed key so the simulator (compose service) can post without extra setup. Demo only:
     // real devices get a random key from the dashboard.

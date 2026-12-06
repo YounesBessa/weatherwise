@@ -19,6 +19,7 @@ x-api-env: &api-env
   APP_DEMO: "1"
   DEMO_DEVICE_KEY: ${DEMO_DEVICE_KEY:-ww_demo-living-room-sensor-key-0000000000000}
   TIMEZONE: ${TIMEZONE:-Europe/Paris}
+  DEMO_TIMEZONE: ${DEMO_TIMEZONE:-Europe/Paris}
 
 services:
   mongo:
@@ -77,6 +78,7 @@ services:
       SIMULATOR_API_URL: http://api:5000/api/v1
       DEVICE_API_KEY: ${DEMO_DEVICE_KEY:-ww_demo-living-room-sensor-key-0000000000000}
       SIMULATOR_INTERVAL: ${SIMULATOR_INTERVAL:-60000}
+      SIMULATOR_TIMEZONE: ${DEMO_TIMEZONE:-Europe/Paris}
     depends_on:
       api:
         condition: service_healthy
