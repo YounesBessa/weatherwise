@@ -8,14 +8,14 @@ WeatherWise is the project I built and presented to a jury to validate my **bach
 | --- | --- |
 | [weatherwise-client](https://github.com/YounesBessa/weatherwise-client) | Next.js PWA used by the end user |
 | **[weatherwise-api](https://github.com/YounesBessa/weatherwise-api)** (this repo) | Node.js / Express REST API + MongoDB |
-| [weatherwise-firmware](https://github.com/YounesBessa/weatherwise-firmware) | Arduino sketch that reads the temperature, humidity and light sensors |
+| [weatherwise-firmware](https://github.com/YounesBessa/weatherwise-firmware) | Arduino / ESP8266 sketch that reads the sensors and sends the readings to this API |
 
 ## Features
 
 - User accounts: registration and login with passwords hashed by **bcrypt** and **JWT** authentication (Bearer header or signed httpOnly cookie).
 - Profile management: read your profile, change your username/email, change your password. Each user can only access their own account.
 - **Live readings**: sensors post the current light / temperature / humidity, and the client reads the latest one.
-- **Daily history**: daily summaries (day name + the three measurements), and the client reads the last 7.
+- **Daily history**: every live reading is folded into the current day's entry (running average of light, temperature and humidity, grouped by day in the configured time zone). The client reads the last 7 days.
 - Optional API key for the sensor ingestion endpoints.
 - Configurable CORS for the front end, with a consistent JSON error format.
 
@@ -34,7 +34,7 @@ WeatherWise is the project I built and presented to a jury to validate my **bach
 
 - `index.js` loads the environment, sets up CORS, JSON parsing, cookie parsing and the routes, then connects to MongoDB (Mongoose) and starts the server.
 - Requests flow through `routes/` → `middleware/auth.js` (when protected) → `controller/` → Mongoose `models/`.
-- The sensor code is in [weatherwise-firmware](https://github.com/YounesBessa/weatherwise-firmware). It reads the sensors but does not upload the readings yet. Any device or script that can send an HTTP POST with JSON can feed the API (see [Sensor endpoints](#sensor-endpoints)).
+- The sensor device runs [weatherwise-firmware](https://github.com/YounesBessa/weatherwise-firmware), which posts a reading to `/current-weather` every minute. Any device or script that can send an HTTP POST with JSON can feed the API too (see [Sensor endpoints](#sensor-endpoints)).
 
 ### Data model (MongoDB, database `weatherwisedb` by default)
 
@@ -42,9 +42,9 @@ WeatherWise is the project I built and presented to a jury to validate my **bach
 | --- | --- | --- |
 | `users` | `models/userModel.js` | `userName`, `email` (unique), `password` (bcrypt hash, never returned), timestamps |
 | `currentweathers` | `models/currentWeatherModel.js` | `lighting`, `temperature`, `humidity`, timestamps |
-| `histories` | `models/forecastWeatherModel.js` | `dayname`, `lighting`, `temperature`, `humidity`, timestamps |
+| `histories` | `models/forecastWeatherModel.js` | `date` (YYYY-MM-DD), `dayname`, `lighting`, `temperature`, `humidity` (daily averages), `samples`, timestamps |
 
-Measurements are stored as strings, as sent by the sensors.
+Measurements must be numbers (or numeric strings). They are stored as strings, as in the original schema.
 
 ## API reference
 
@@ -78,8 +78,10 @@ Send `Authorization: Bearer <token>` (or the signed `authToken` cookie).
 
 | Method | Route | Body |
 | --- | --- | --- |
-| POST | `/current-weather` | `lighting`, `temperature`, `humidity` |
-| POST | `/weather-input` | `dayname`, `lighting`, `temperature`, `humidity` |
+| POST | `/current-weather` | `lighting`, `temperature`, `humidity`: stores the reading and updates today's history entry |
+| POST | `/weather-input` | `dayname`, `lighting`, `temperature`, `humidity` (optional `date`): adds a history entry by hand |
+
+Non-numeric values (e.g. `NaN` from a failed sensor read) are rejected with `400`.
 
 If `SENSOR_API_KEY` is set, these two routes require the header `x-api-key: <SENSOR_API_KEY>`. Without it, they stay open, as in the original prototype.
 
@@ -123,6 +125,7 @@ Copy `.env.example` to `.env`:
 | `COOKIE_SECRET` | no | Secret used to sign cookies | `SECRET_KEY` |
 | `CLIENT_URL` | no | Comma-separated front-end origins allowed by CORS | `http://localhost:3000` |
 | `SENSOR_API_KEY` | no | If set, required in `x-api-key` on sensor POST routes | – |
+| `TIMEZONE` | no | IANA time zone used to group readings into days | `Europe/Paris` |
 | `PORT` | no | HTTP port | `5000` |
 
 ## Getting started
@@ -143,7 +146,6 @@ npm start
 
 ## Limitations and known issues
 
-- **No sensor firmware in these repositories.** The ingestion endpoints are there, but the device code that fed them during the demo is not published.
 - The auth cookie is set with `Secure` + `SameSite=None` (for the cross-site Vercel deployment), so browsers only keep it over HTTPS or on `localhost`. The client uses the Bearer token anyway.
 - The climate endpoints are public, and the data is not tied to a user or a home: one shared set of readings.
 - No rate limiting on login, and no automated tests.
