@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Theme (migrated from the Tailwind v3 tailwind.config.js) */
+@theme {
+  /* Breakpoints kept identical to the v3 config (custom xs/sm/sml/md, v3 defaults for lg+) */
+  --breakpoint-xs: 320px;
+  --breakpoint-sm: 375px;
+  --breakpoint-sml: 500px;
+  --breakpoint-md: 667px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --color-bgBlack: #181b29;
+  --color-bgWhite: #e6f1fc;
+  --color-lightText: #e6f1fc;
+  --color-blackText: #181b29;
+
+  /* Tailwind v3 palette values for the colors used, so the UI looks exactly as before */
+  --color-black: #000;
+  --color-white: #fff;
+  --color-gray-400: #9ca3af;
+  --color-gray-700: #374151;
+  --color-slate-950: #020617;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-red-500: #ef4444;
+  --color-teal-900: #134e4a;
+  --color-teal-950: #042f2e;
+}
+
+/* Tailwind v3 preflight compatibility (v4 changed these defaults) */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e7eb;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #9ca3af;
+  }
+
+  /* v4 makes form controls transparent with square corners; v3 kept browser defaults */
+  input:where(:not([type="button"], [type="reset"], [type="submit"])),
+  select,
+  textarea {
+    background-color: revert;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    border-radius: revert;
+  }
+}
+
+@layer components {
+  .main {
+    @apply w-full bg-bgBlack;
+  }
+}
+
+/* Extends Tailwind's built-in `container` utility, as the v3 @layer components rule did */
+@utility container {
+  @apply max-w-[500px] md:max-w-[1280px] md:px-10 flex justify-center items-center text-lightText mx-auto px-4;
+}
