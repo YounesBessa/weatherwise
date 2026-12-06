@@ -8,6 +8,7 @@ WeatherWise is the project I built and presented to a jury to validate my **bach
 | --- | --- |
 | [weatherwise-client](https://github.com/YounesBessa/weatherwise-client) | Next.js PWA used by the end user |
 | **[weatherwise-api](https://github.com/YounesBessa/weatherwise-api)** (this repo) | Node.js / Express REST API + MongoDB |
+| [weatherwise-firmware](https://github.com/YounesBessa/weatherwise-firmware) | Arduino sketch that reads the temperature, humidity and light sensors |
 
 ## Features
 
@@ -33,7 +34,7 @@ WeatherWise is the project I built and presented to a jury to validate my **bach
 
 - `index.js` loads the environment, sets up CORS, JSON parsing, cookie parsing and the routes, then connects to MongoDB (Mongoose) and starts the server.
 - Requests flow through `routes/` → `middleware/auth.js` (when protected) → `controller/` → Mongoose `models/`.
-- The sensor/IoT firmware is **not** part of these repositories. Any device or script that can send an HTTP POST with JSON can feed the API (see [Sensor endpoints](#sensor-endpoints)).
+- The sensor code is in [weatherwise-firmware](https://github.com/YounesBessa/weatherwise-firmware). It reads the sensors but does not upload the readings yet. Any device or script that can send an HTTP POST with JSON can feed the API (see [Sensor endpoints](#sensor-endpoints)).
 
 ### Data model (MongoDB, database `weatherwisedb` by default)
 
