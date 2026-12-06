@@ -36,6 +36,8 @@ services:
   seed:
     build: ./api
     command: ["node", "scripts/seed.js", "--if-empty"]
+    healthcheck:
+      disable: true
     environment: *api-env
     depends_on:
       mongo:
@@ -69,6 +71,8 @@ services:
     build: ./api
     restart: unless-stopped
     command: ["node", "scripts/simulate.js"]
+    healthcheck:
+      disable: true
     environment:
       SIMULATOR_API_URL: http://api:5000/api/v1
       DEVICE_API_KEY: ${DEMO_DEVICE_KEY:-ww_demo-living-room-sensor-key-0000000000000}
