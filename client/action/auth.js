@@ -1,41 +1,10 @@
+import { api, call } from './config';
 
-import axios from 'axios';
-import { URL } from './config';
+export const userRegister = (user) => call(api.post('/register', user));
 
-const config = {
-    withCredentials: true,
-    headers:{
-        'Content-Type': 'application/json',
-    }
-}
+export const userLogin = (credentials) => call(api.post('/login', credentials));
 
-export const userRegister = async (user) => {
+export const userLogout = () => call(api.post('/logout'));
 
-    try{
-        const{ data } = await axios.post(`${URL}/register`, user, config)
-
-        localStorage.setItem('authToken', data.token);
-
-        return data
-
-    }catch(error){
-
-        return error
-
-    }
-
-}
-
-export const userLogin = async (user)=>{
-    try{
-        const{ data } = await axios.post(`${URL}/login`, user, config)
-
-        localStorage.setItem('authToken', data.token);
-
-        return data
-
-    }catch(error){
-
-        return error
-    }
-}
+// The signed-in user and their home, or { status: 401 } when signed out.
+export const getSession = () => call(api.get('/me'));

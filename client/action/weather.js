@@ -1,21 +1,10 @@
-import axios from 'axios';
-import { URL } from './config';
+import { api, call } from './config';
 
-export const forecastWeather = async()=>{
-    try{
-        const{data} = await axios.get(`${URL}/forecast-weather`)
-        return data
-    }catch(error){
-        return(error)
-    }
-}
+// Latest reading of the signed-in user's home: { data: [reading], device }
+export const currentWeather = () => call(api.get('/current-weather'));
 
-export const currentWeather = async()=>{
-    try{
-        const {data} = await axios.get(`${URL}/current-weather`)
-        return data
+// Readings of the last `hours`, averaged per 15 min: { data: [{ time, temperature, humidity, lighting }] }
+export const recentReadings = (hours = 24) => call(api.get('/readings', { params: { hours } }));
 
-    }catch(error){
-        return error
-    }
-}
+// Daily summaries, oldest first: { data: [{ date, dayname, temperature, minTemperature, ... }] }
+export const dailyHistory = (days = 7) => call(api.get('/forecast-weather', { params: { days } }));

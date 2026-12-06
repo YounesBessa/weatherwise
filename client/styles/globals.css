@@ -1,71 +1,80 @@
 @import "tailwindcss";
 
-/* Theme (migrated from the Tailwind v3 tailwind.config.js) */
 @theme {
-  /* Breakpoints kept identical to the v3 config (custom xs/sm/sml/md, v3 defaults for lg+) */
-  --breakpoint-xs: 320px;
-  --breakpoint-sm: 375px;
-  --breakpoint-sml: 500px;
-  --breakpoint-md: 667px;
-  --breakpoint-lg: 1024px;
-  --breakpoint-xl: 1280px;
-  --breakpoint-2xl: 1536px;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 
-  --color-bgBlack: #181b29;
-  --color-bgWhite: #e6f1fc;
+  /* Dark theme of the original app, with a card surface and one color per measurement */
+  --color-bgBlack: #161927;
+  --color-card: #20243a;
+  --color-cardHover: #262b45;
+  --color-line: #2f3553;
   --color-lightText: #e6f1fc;
-  --color-blackText: #181b29;
-
-  /* Tailwind v3 palette values for the colors used, so the UI looks exactly as before */
-  --color-black: #000;
-  --color-white: #fff;
-  --color-gray-400: #9ca3af;
-  --color-gray-700: #374151;
-  --color-slate-950: #020617;
-  --color-blue-500: #3b82f6;
-  --color-blue-600: #2563eb;
-  --color-red-500: #ef4444;
-  --color-teal-900: #134e4a;
-  --color-teal-950: #042f2e;
+  --color-muted: #98a2bd;
+  --color-accent: #7af59b;
+  --color-accentDark: #134e4a;
+  --color-temp: #fb923c;
+  --color-humidity: #38bdf8;
+  --color-light: #facc15;
+  --color-danger: #f87171;
 }
 
-/* Tailwind v3 preflight compatibility (v4 changed these defaults) */
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: #e5e7eb;
+  html,
+  body {
+    background: var(--color-bgBlack);
+    color: var(--color-lightText);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
 
-  input::placeholder,
-  textarea::placeholder {
-    color: #9ca3af;
+  input::placeholder {
+    color: #6b7390;
   }
 
-  /* v4 makes form controls transparent with square corners; v3 kept browser defaults */
-  input:where(:not([type="button"], [type="reset"], [type="submit"])),
-  select,
-  textarea {
-    background-color: revert;
-  }
-
-  button,
-  input,
-  select,
-  textarea {
-    border-radius: revert;
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
 @layer components {
-  .main {
-    @apply w-full bg-bgBlack;
+  .card {
+    @apply rounded-2xl border border-line bg-card p-5;
   }
-}
 
-/* Extends Tailwind's built-in `container` utility, as the v3 @layer components rule did */
-@utility container {
-  @apply max-w-[500px] md:max-w-[1280px] md:px-10 flex justify-center items-center text-lightText mx-auto px-4;
+  .field {
+    @apply flex flex-col gap-1.5 text-sm font-medium text-muted;
+  }
+
+  .input {
+    @apply h-11 w-full rounded-lg border border-line bg-bgBlack px-3 text-base text-lightText outline-none transition focus:border-accent;
+  }
+
+  .btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-bgBlack hover:brightness-110;
+  }
+
+  .btn-ghost {
+    @apply border border-line text-lightText hover:bg-cardHover;
+  }
+
+  .btn-danger {
+    @apply border border-danger/40 text-danger hover:bg-danger/10;
+  }
+
+  .segmented {
+    @apply inline-flex rounded-lg border border-line bg-bgBlack p-1 text-sm;
+  }
+
+  .segmented button {
+    @apply rounded-md px-3 py-1.5 font-medium text-muted transition;
+  }
+
+  .segmented button[aria-pressed="true"] {
+    @apply bg-card text-lightText;
+  }
 }

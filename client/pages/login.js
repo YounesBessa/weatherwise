@@ -1,82 +1,59 @@
-import {useState, useEffect} from 'react'
-import PublicLayout from '../components/PublicLayout';
-import {AiOutlineMail} from 'react-icons/ai'
-import {RiLockPasswordLine} from 'react-icons/ri'
+import { useState } from 'react'
 import Link from 'next/link'
-import { userLogin } from '../action/auth';
-import { error, successAlert } from '../nextToast/toast';
-import { useRouter } from 'next/router';
-import { decodedToken } from '../action/verifyToken';
+import { useRouter } from 'next/router'
+import PublicLayout from '../components/PublicLayout'
+import AuthCard from '../components/AuthCard'
+import { userLogin } from '../action/auth'
+import { error } from '../nextToast/toast'
+
+// Shown on the public demo (NEXT_PUBLIC_DEMO=1).
+const DEMO = process.env.NEXT_PUBLIC_DEMO === '1'
+const DEMO_ACCOUNT = { email: 'demo@example.com', password: 'demo-password' }
 
 function Login() {
-
   const router = useRouter()
+  const [user, setUser] = useState({ email: '', password: '' })
+  const [loading, setLoading] = useState(false)
 
-  useEffect(()=>{
-    const info = decodedToken();
-    if(info ){
-      router.push('/')
-    }
-  }, [router])
+  const set = (e) => setUser({ ...user, [e.target.name]: e.target.value })
 
-    const [user, setUser] = useState({
-      email : '',
-      password : ''
-    });
-    
-    const inputHandel = (e) =>{
-      setUser({
-        ...user,
-        [e.target.name] : e.target.value
-      })
+  const submit = async (event) => {
+    event.preventDefault()
+    setLoading(true)
+    const { error: message } = await userLogin(user)
+    if (message) {
+      setLoading(false)
+      return error(message)
     }
-  
-    const userLog = async(event) =>{
-      event.preventDefault()
-        const res = await userLogin(user)
-        if(res.success === true){
-          successAlert(res)
-          router.push('/')
-        }else{
-          error(res)
-        }
-  } 
+    router.push('/')
+  }
 
   return (
-    <PublicLayout>
-        <div className="w-full h-[calc(100vh-63px)] -mt-[1px] bg-bgBlack ">
-            <div className="max-w-screen h-full-md mx-auto flex items-center px-4">
-                <div className="w-full flex justify-center items-center mt-20">
-                    <form onSubmit={userLog} className="flex flex-col gap-5">
-                        <div className="flex w-[280px] relative items-center justify-between h-10 border-b border-gray-400">
-                            <span className="flex flex-1 justify-center text-lightText"><AiOutlineMail size={22}/></span>
-                            <input 
-                            className="w-[230px] text-lightText bg-transparent h-10 outline-hidden focus:bg-transparent" 
-                            type="email" 
-                            value={user.email} 
-                            onChange={inputHandel} 
-                            name='email'
-                            placeholder="Enter Your Email" />
-                        </div>
-                        <div className="flex w-[280px] relative items-center justify-between h-10 border-b border-gray-400">
-                            <span className="flex flex-1 justify-center text-lightText"><RiLockPasswordLine size={22}/></span>
-                            <input className="w-[230px] text-lightText bg-transparent h-10 outline-hidden focus:bg-transparent" 
-                            type="password" 
-                            value={user.password} 
-                            onChange={inputHandel} 
-                            name='password'
-                            placeholder="Password" />
-                        </div>
-                        <div className="flex item-center justify-center h-8 rounded-md cursor-pointer active:bg-teal-950 w-[280px] bg-teal-900">
-                            <input className="text-lightText text-lg font-semibold bg-transparent outline-hidden cursor-pointer" type="submit" value='SIGN IN' />
-                        </div>
-                        <div className="flex justify-center items-center" >
-                            <p className="text-xs tracking-wide text-lightText">Create a new account &nbsp; <Link href='/register' className="underline cursor-pointer">Sign up</Link></p>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
+    <PublicLayout title="Sign in">
+      <AuthCard
+        title="Sign in"
+        subtitle="Welcome back! Check on your home."
+        footer={<>New to WeatherWise? <Link href="/register" className="font-medium text-accent underline-offset-4 hover:underline">Create an account</Link></>}
+      >
+        {DEMO && (
+          <div className="mb-5 rounded-xl border border-accent/30 bg-accent/5 p-4 text-sm">
+            <p className="font-medium text-accent">Try the demo</p>
+            <p className="mt-1 text-muted">{DEMO_ACCOUNT.email} / {DEMO_ACCOUNT.password}</p>
+            <button type="button" className="mt-2 font-medium text-lightText underline underline-offset-4" onClick={() => setUser(DEMO_ACCOUNT)}>
+              Fill in the demo account
+            </button>
+          </div>
+        )}
+        <form onSubmit={submit} className="flex flex-col gap-4">
+          <label className="field">Email
+            <input className="input" type="email" name="email" autoComplete="email" value={user.email} onChange={set} required placeholder="you@example.com" />
+          </label>
+          <label className="field">Password
+            <input className="input" type="password" name="password" autoComplete="current-password" value={user.password} onChange={set} required />
+          </label>
+          <button className="btn btn-primary mt-2 w-full" disabled={loading}>{loading ? 'Signing in…' : 'Sign in'}</button>
+        </form>
+      </AuthCard>
     </PublicLayout>
   )
 }

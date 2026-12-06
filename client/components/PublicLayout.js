@@ -1,24 +1,19 @@
-import Header from "./Header"
-import 'react-toastify/dist/ReactToastify.css';
-import {ToastContainer} from '../nextToast/tostify'
+import Head from 'next/head'
+import 'react-toastify/dist/ReactToastify.css'
+import { ToastContainer } from '../nextToast/tostify'
+import Header from './Header'
 
-export default function PublicLayout({ children }) {
-    return (
-      <div className="h-screen">
-        <div className="w-full top-0"><Header /></div>
-        <ToastContainer
-        position="top-center"
-        autoClose={3000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="dark"
-        />
-        <main >{children}</main>
+export default function PublicLayout({ title, children }) {
+  return (
+    <>
+      <Head>
+        <title>{title ? `${title} · WeatherWise` : 'WeatherWise'}</title>
+      </Head>
+      <div className="min-h-screen">
+        <Header />
+        <ToastContainer position="top-center" autoClose={3000} theme="dark" />
+        <main className="mx-auto max-w-6xl px-4 py-10 md:px-8 md:py-16">{children}</main>
       </div>
-    )
-  }
+    </>
+  )
+}

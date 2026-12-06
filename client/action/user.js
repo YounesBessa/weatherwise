@@ -1,29 +1,15 @@
-import axios from 'axios';
-import { URL, authConfig } from './config';
+import { api, call } from './config';
 
-export const userUpdate = async (user, id)=>{
-    try{
-        const{ data } = await axios.put(`${URL}/user-update/`+id , user, authConfig())
-        return data
-    }catch(error){
-        return(error)
-    }
-}
+export const updateProfile = (fields) => call(api.put('/me', fields));
 
-export const passUpdate = async (pass, id)=>{
-    try{
-        const{ data } = await axios.put(`${URL}/pass-update/`+id , pass, authConfig())
-        return data
-    }catch(error){
-        return(error)
-    }
-}
+export const updatePassword = (passwords) => call(api.put('/me/password', passwords));
 
-export const findUser = async(id)=>{
-    try{
-        const{data} = await axios.get(`${URL}/`+id, authConfig())
-        return data
-    }catch(error){
-        return(error)
-    }
-}
+export const updateHome = (home) => call(api.put('/home', home));
+
+export const listDevices = () => call(api.get('/devices'));
+
+export const addDevice = (name) => call(api.post('/devices', { name }));
+
+export const rotateDeviceKey = (id) => call(api.post(`/devices/${id}/rotate-key`));
+
+export const removeDevice = (id) => call(api.delete(`/devices/${id}`));

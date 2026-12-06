@@ -1,27 +1,11 @@
-import {toast} from 'react-toastify'
+import { toast } from 'react-toastify'
 
-export const error = (res)=>{
-    toast.error(res?.response?.data?.errorMessage || res?.message || 'Something went wrong', {
-        position: "top-center",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "dark",
-        });
+const options = { position: 'top-center', autoClose: 3000, theme: 'dark' }
+
+export const error = (message) => {
+    toast.error(typeof message === 'string' ? message : message?.error || 'Something went wrong', options)
 }
 
-export const successAlert = (res)=>{
-    toast.success(res.successMessage, {
-        position: "top-center",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "dark",
-        });
+export const successAlert = (message) => {
+    toast.success(typeof message === 'string' ? message : message?.successMessage, options)
 }

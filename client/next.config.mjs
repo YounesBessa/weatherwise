@@ -17,6 +17,11 @@ const withSerwist = withSerwistInit({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Static export (out/): the app only talks to the API from the browser, so it can be
+  // hosted on any static host (Cloudflare Pages, nginx...). NEXT_PUBLIC_API_URL is read
+  // at build time.
+  output: "export",
+  images: { unoptimized: true },
   // `next dev` uses Turbopack (the service worker is disabled in development);
   // `next build --webpack` is used for production because @serwist/next is a webpack plugin.
   turbopack: {},

@@ -1,15 +1,30 @@
-// Base URL of the Weatherwise REST API (see https://github.com/YounesBessa/weatherwise-api).
-// Configure it with NEXT_PUBLIC_API_URL in .env.local; defaults to a local API instance.
+import axios from 'axios';
+
+// Base URL of the WeatherWise API, set at build time (static export) with NEXT_PUBLIC_API_URL.
 export const URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
 
-// Request config that sends the JWT stored at login/registration to the API.
-export const authConfig = () => {
-    const token = typeof window !== 'undefined' ? localStorage.getItem('authToken') : null;
-    return {
-        withCredentials: true,
-        headers: {
-            'Content-Type': 'application/json',
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-    };
+// The session is an httpOnly cookie set by the API: the browser sends it on every request
+// (withCredentials) and scripts on the page never see the token.
+export const api = axios.create({
+    baseURL: URL,
+    withCredentials: true,
+    headers: { 'Content-Type': 'application/json' },
+    timeout: 15000,
+});
+
+// Turns an axios error into a readable message.
+export const errorMessage = (error) =>
+    error?.response?.data?.errorMessage
+    || (error?.request && !error?.response ? 'Cannot reach the WeatherWise API, please try again later' : null)
+    || error?.message
+    || 'Something went wrong';
+
+// Runs a request and returns { data } or { error, status } instead of throwing.
+export const call = async (request) => {
+    try {
+        const { data } = await request;
+        return { data };
+    } catch (error) {
+        return { error: errorMessage(error), status: error?.response?.status };
+    }
 };
