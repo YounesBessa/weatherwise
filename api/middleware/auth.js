@@ -1,45 +1,63 @@
 const jwt = require('jsonwebtoken');
 
 const { createError } = require('../error.js');
+const { COOKIE_NAME } = require('../lib/authCookie.js');
+const { hashDeviceKey } = require('../lib/deviceKey.js');
+const homeModel = require('../models/homeModel.js');
+const deviceModel = require('../models/deviceModel.js');
 
-// Verifies the JWT sent by the client, either as "Authorization: Bearer <token>"
-// or as the signed "authToken" cookie set at login/registration.
+// Verifies the JWT in the signed httpOnly "authToken" cookie set at login/registration.
 module.exports.verifyToken = (req, res, next) => {
-    const header = req.headers.authorization || '';
-    const token = header.startsWith('Bearer ')
-        ? header.slice(7)
-        : req.signedCookies && req.signedCookies.authToken;
-
+    const token = req.signedCookies && req.signedCookies[COOKIE_NAME];
     if (!token) {
-        return next(createError(401, 'You are not authenticated!'));
+        return next(createError(401, 'You are not signed in'));
     }
-
     try {
         req.user = jwt.verify(token, process.env.SECRET_KEY);
         next();
-    } catch (error) {
-        return next(createError(401, 'Your session is invalid or has expired, please log in again'));
+    } catch {
+        return next(createError(401, 'Your session has expired, please sign in again'));
     }
 };
 
-// Only lets an authenticated user read or modify their own account (/:id routes).
-module.exports.verifyUser = (req, res, next) => {
-    module.exports.verifyToken(req, res, (err) => {
+// verifyToken + loads the signed-in user's home into req.home (created if missing, e.g.
+// for accounts that existed before homes were introduced).
+module.exports.withHome = (req, res, next) => {
+    module.exports.verifyToken(req, res, async (err) => {
         if (err) return next(err);
-        if (req.user.id !== req.params.id) {
-            return next(createError(403, 'You are not allowed to access this account!'));
+        try {
+            req.home = await homeModel.findOneAndUpdate(
+                { owner: req.user.id },
+                { $setOnInsert: { owner: req.user.id } },
+                { upsert: true, returnDocument: 'after' },
+            );
+            next();
+        } catch (error) {
+            next(error);
         }
-        next();
     });
 };
 
-// Protects the sensor ingestion endpoints. If SENSOR_API_KEY is set, the device must
-// send it in the "x-api-key" header; if it is not set, the endpoints stay open (as in
-// the original prototype) so the existing sensor setup keeps working.
-module.exports.verifySensor = (req, res, next) => {
-    const key = process.env.SENSOR_API_KEY;
-    if (key && req.headers['x-api-key'] !== key) {
-        return next(createError(401, 'Invalid sensor API key'));
+// Device ingestion: the "x-api-key" header must be the key of a registered device. Sets
+// req.device and req.home.
+module.exports.verifyDevice = async (req, res, next) => {
+    const key = req.headers['x-api-key'];
+    if (!key || typeof key !== 'string') {
+        return next(createError(401, 'Missing device API key (x-api-key header)'));
     }
-    next();
+    try {
+        const device = await deviceModel.findOne({ keyHash: hashDeviceKey(key) });
+        if (!device) {
+            return next(createError(401, 'Invalid device API key'));
+        }
+        const home = await homeModel.findById(device.home);
+        if (!home) {
+            return next(createError(401, 'This device is not linked to a home'));
+        }
+        req.device = device;
+        req.home = home;
+        next();
+    } catch (error) {
+        next(error);
+    }
 };

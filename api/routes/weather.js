@@ -1,13 +1,20 @@
-const router = require('express').Router();
-const {weatherInput, forecastWeather, currentWeather, currentWeatherInput} = require('../controller/weatherController')
-const { verifySensor } = require('../middleware/auth')
+const express = require('express');
 
-// Daily summaries shown on the "History" screen
-router.post('/weather-input', verifySensor, weatherInput);
-router.get('/forecast-weather',  forecastWeather);
+const { weatherInput, forecastWeather, currentWeather, currentWeatherInput, readings } = require('../controller/weatherController');
+const { verifyDevice, withHome } = require('../middleware/auth');
+const { ingestLimiter } = require('../middleware/security');
 
-// Live readings shown on the home screen
-router.post('/current-weather', verifySensor, currentWeatherInput);
-router.get('/current-weather' , currentWeather)
+module.exports = () => {
+    const router = express.Router();
+    const limit = ingestLimiter();
 
-module.exports = router;
+    // Sensors (x-api-key of a registered device)
+    router.post('/current-weather', limit, verifyDevice, currentWeatherInput);
+    router.post('/weather-input', limit, verifyDevice, weatherInput);
+
+    // Dashboard (auth cookie): data of the signed-in user's home only
+    router.get('/current-weather', withHome, currentWeather);
+    router.get('/readings', withHome, readings);
+    router.get('/forecast-weather', withHome, forecastWeather);
+    return router;
+};

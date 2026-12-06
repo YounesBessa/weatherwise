@@ -1,24 +1,30 @@
 const mongoose = require('mongoose');
 
-const userModel = mongoose.Schema({
+const userSchema = new mongoose.Schema({
     userName: {
         type: String,
         required: true,
-        min: 3,
-        max: 20,
-      },
-      email: {
+        trim: true,
+        minlength: 2,
+        maxlength: 40,
+    },
+    email: {
         type: String,
         required: true,
-        max: 50,
+        trim: true,
+        lowercase: true,
+        maxlength: 100,
         unique: true,
-      },
-      password: {
+    },
+    password: {
         type: String,
         required: true,
-        min: 8,
         select: false,
-      }
-},{timestamps :true });
+    },
+    // When the user accepted the terms on the sign-up form.
+    termsAcceptedAt: {
+        type: Date,
+    },
+}, { timestamps: true });
 
-module.exports = mongoose.model('users', userModel);
+module.exports = mongoose.model('users', userSchema);
