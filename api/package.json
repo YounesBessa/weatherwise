@@ -1,0 +1,28 @@
+{
+  "name": "weatherwise-api",
+  "version": "1.0.0",
+  "description": "Weatherwise is a comprehensive smart home climate monitoring app that provides real-time data for temperature, humidity, and light level",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "author": "Younes",
+  "license": "ISC",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YounesBessa/weatherwise-api.git"
+  }
+}
