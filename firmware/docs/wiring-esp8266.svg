@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <title>WeatherWise wiring: NodeMCU ESP8266, DHT11 and photoresistor</title>
+  <rect width="760" height="400" fill="#ffffff"/>
+
+  <!-- NodeMCU -->
+  <rect x="40" y="60" width="200" height="280" rx="10" fill="#1f2937"/>
+  <rect x="95" y="70" width="90" height="40" rx="4" fill="#9ca3af"/>
+  <text x="140" y="95" fill="#111827" text-anchor="middle" font-size="11">ESP-12E</text>
+  <text x="140" y="320" fill="#e5e7eb" text-anchor="middle" font-weight="600">NodeMCU (ESP8266)</text>
+  <g fill="#e5e7eb" font-size="12">
+    <text x="225" y="154" text-anchor="end">3V3</text>
+    <text x="225" y="194" text-anchor="end">D4 (GPIO2)</text>
+    <text x="225" y="234" text-anchor="end">A0</text>
+    <text x="225" y="274" text-anchor="end">GND</text>
+  </g>
+  <g fill="#fbbf24">
+    <circle cx="240" cy="150" r="5"/><circle cx="240" cy="190" r="5"/>
+    <circle cx="240" cy="230" r="5"/><circle cx="240" cy="270" r="5"/>
+  </g>
+
+  <!-- Rails -->
+  <line x1="240" y1="150" x2="560" y2="150" stroke="#dc2626" stroke-width="3"/>
+  <line x1="240" y1="270" x2="640" y2="270" stroke="#111827" stroke-width="3"/>
+  <line x1="240" y1="190" x2="520" y2="190" stroke="#2563eb" stroke-width="3"/>
+  <line x1="240" y1="230" x2="400" y2="230" stroke="#16a34a" stroke-width="3"/>
+  <text x="300" y="143" fill="#dc2626" font-size="12">3.3 V</text>
+  <text x="300" y="290" fill="#111827" font-size="12">GND</text>
+
+  <!-- DHT11 -->
+  <rect x="490" y="40" width="110" height="70" rx="6" fill="#38bdf8"/>
+  <text x="545" y="80" text-anchor="middle" fill="#0c4a6e" font-weight="600">DHT11</text>
+  <line x1="520" y1="110" x2="520" y2="190" stroke="#2563eb" stroke-width="3"/>
+  <line x1="560" y1="110" x2="560" y2="150" stroke="#dc2626" stroke-width="3"/>
+  <line x1="580" y1="110" x2="580" y2="130" stroke="#111827" stroke-width="3"/>
+  <path d="M580 130 H640 V270" fill="none" stroke="#111827" stroke-width="3"/>
+  <text x="612" y="60" font-size="11" fill="#374151">pins: S / VCC / GND</text>
+  <text x="612" y="76" font-size="11" fill="#374151">(3-pin module;</text>
+  <text x="612" y="92" font-size="11" fill="#374151">bare sensor: add</text>
+  <text x="612" y="108" font-size="11" fill="#374151">10 kΩ DATA→VCC)</text>
+
+  <!-- LDR divider -->
+  <line x1="400" y1="150" x2="400" y2="165" stroke="#dc2626" stroke-width="3"/>
+  <rect x="385" y="165" width="30" height="45" rx="12" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+  <path d="M392 175 l16 6 l-16 6 l16 6 l-16 6" fill="none" stroke="#92400e" stroke-width="1.5"/>
+  <text x="425" y="185" font-size="12">LDR</text>
+  <text x="425" y="200" font-size="11" fill="#6b7280">GL5528</text>
+  <line x1="400" y1="210" x2="400" y2="230" stroke="#16a34a" stroke-width="3"/>
+  <circle cx="400" cy="230" r="4" fill="#16a34a"/>
+  <line x1="400" y1="230" x2="400" y2="240" stroke="#111827" stroke-width="3"/>
+  <rect x="390" y="240" width="20" height="24" fill="#d6d3d1" stroke="#57534e" stroke-width="2"/>
+  <line x1="400" y1="264" x2="400" y2="270" stroke="#111827" stroke-width="3"/>
+  <text x="418" y="257" font-size="12">10 kΩ</text>
+
+  <text x="40" y="368" font-size="12" fill="#374151">A0 rises with light (LDR_ON_HIGH_SIDE 1). With a 3-pin light module, wire its AO to A0,</text>
+  <text x="40" y="386" font-size="12" fill="#374151">and set LDR_ON_HIGH_SIDE to 0 if the value drops when the room gets brighter.</text>
+</svg>
