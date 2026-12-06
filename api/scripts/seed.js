@@ -1,6 +1,7 @@
 // Wipes the database and creates the demo account with 30 days of readings.
 //
-//   npm run seed          (or npm run demo:reset, e.g. from a nightly cron)
+//   npm run seed                 (or npm run demo:reset, e.g. from a nightly cron)
+//   node scripts/seed.js --if-empty   (only seeds a database without users: first start)
 //
 // It deletes ALL users, homes, devices and readings, so it only runs when APP_DEMO=1 or
 // with --force.
@@ -32,6 +33,10 @@ const seed = async () => {
     }
 
     await mongoose.connect(process.env.DB_URL, { dbName: process.env.DB_NAME || 'weatherwisedb' });
+    if (process.argv.includes('--if-empty') && await userModel.exists({})) {
+        console.log('The database already has users, nothing to seed.');
+        return mongoose.disconnect();
+    }
     const models = [userModel, homeModel, deviceModel, readingModel, dailyHistoryModel];
     await Promise.all(models.map((model) => model.deleteMany({})));
     await Promise.all(models.map((model) => model.syncIndexes()));
