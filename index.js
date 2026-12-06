@@ -1,5 +1,6 @@
 const dotenv = require('dotenv');
-dotenv.config();
+// quiet: dotenv 17+ prints a startup line by default
+dotenv.config({ quiet: true });
 
 const express = require('express');
 const cors = require('cors');
@@ -30,6 +31,12 @@ app.use(cors({
 app.use(express.json({
     type:['application/json','text/plain','application/x-www-form-urlencoded']
 }));
+// Express 5 leaves req.body undefined when no body was parsed. The handlers expect an
+// object (as in Express 4), so missing fields still get the usual 400 messages.
+app.use((req, res, next) => {
+    if (req.body === undefined) req.body = {};
+    next();
+});
 app.use(cookieParser(process.env.COOKIE_SECRET || process.env.SECRET_KEY));
 
 app.use(routes);
@@ -52,6 +59,8 @@ app.use((err, req, res, next)=>{
 databaseConnecte();
 const PORT = process.env.PORT || 5000 ;
 
-app.listen(PORT, ()=>{
+app.listen(PORT, (error)=>{
+    // Express 5 passes listen errors (e.g. port already in use) to this callback
+    if (error) throw error;
     console.log(`Server is Running on PORT ${PORT}`)
 })

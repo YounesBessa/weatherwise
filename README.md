@@ -97,7 +97,9 @@ curl -X POST http://localhost:5000/api/v1/weather-input \
 
 ## Tech stack
 
-Node.js, Express 4, MongoDB with Mongoose 7, jsonwebtoken, bcrypt, cookie-parser, cors, dotenv, nodemon (dev).
+Node.js 22+, Express 5, MongoDB with Mongoose 9, jsonwebtoken 9, bcrypt 6, cookie-parser, cors, dotenv. Development auto-reload uses the built-in `node --watch` (no nodemon).
+
+Dependencies were upgraded to their latest versions in December 2026; `npm audit` reports 0 vulnerabilities.
 
 ## Project structure
 
@@ -130,14 +132,14 @@ Copy `.env.example` to `.env`:
 
 ## Getting started
 
-Requirements: Node.js 16+ (tested with Node 24) and MongoDB (local install, Docker or a free MongoDB Atlas cluster).
+Requirements: Node.js 22 or newer (current LTS; tested with Node 24) and MongoDB (local install, Docker or a free MongoDB Atlas cluster). Tested with MongoDB 8.
 
 ```bash
 git clone https://github.com/YounesBessa/weatherwise-api.git
 cd weatherwise-api
 npm install
 cp .env.example .env   # fill in DB_URL and SECRET_KEY
-npm run dev            # nodemon, http://localhost:5000
+npm run dev            # node --watch (restarts on file changes), http://localhost:5000
 # or
 npm start
 ```
@@ -149,7 +151,6 @@ npm start
 - The auth cookie is set with `Secure` + `SameSite=None` (for the cross-site Vercel deployment), so browsers only keep it over HTTPS or on `localhost`. The client uses the Bearer token anyway.
 - The climate endpoints are public, and the data is not tied to a user or a home: one shared set of readings.
 - No rate limiting on login, and no automated tests.
-- `npm audit` reports advisories in some 2023-era dependencies.
 
 ## Author
 

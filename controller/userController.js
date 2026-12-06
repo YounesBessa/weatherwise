@@ -14,7 +14,7 @@ module.exports.updateUser = async (req, res, next)=>{
         if(Object.keys(update).length === 0){
             return next(createError(400, 'Nothing to update'))
         }
-        const userData = await userModel.findByIdAndUpdate(id, update, { new: true, runValidators: true });
+        const userData = await userModel.findByIdAndUpdate(id, update, { returnDocument: 'after', runValidators: true });
         if(userData){
             res.status(200).json({success: true, successMessage : 'User Update Successfull', user: userData})
         }else{
