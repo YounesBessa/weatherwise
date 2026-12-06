@@ -37,7 +37,7 @@ function PasswordEdit({setPasswordModel, id}) {
               <div className='flex flex-col gap-1'>
                 <label className='text-base font-medium'>Old Password</label>
                 <input 
-                  className='rounded-md h-8 w-60 outline-none text-sm text-black px-4' 
+                  className='rounded-md h-8 w-60 outline-hidden text-sm text-black px-4' 
                   onChange={inputHandel} 
                   type="password" placeholder="Old Password"  
                   name="password"
@@ -48,7 +48,7 @@ function PasswordEdit({setPasswordModel, id}) {
               <div className='flex flex-col gap-1'>
                 <label className='text-base font-medium'>New Password</label>
                 <input 
-                  className='rounded-md h-8 w-60 outline-none text-sm text-black px-4' 
+                  className='rounded-md h-8 w-60 outline-hidden text-sm text-black px-4' 
                   onChange={inputHandel} 
                   type="password" placeholder="New Password"  
                   name="newPassword"

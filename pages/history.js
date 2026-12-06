@@ -4,15 +4,18 @@ import {TiWeatherPartlySunny} from 'react-icons/ti'
 import {CiTempHigh} from 'react-icons/ci'
 import {WiHumidity} from 'react-icons/wi'
 import { forecastWeather } from '../action/weather'
+import { useToday } from '../components/lib/useToday'
 
 
 function History() {
 
   const [weather, setWeather] = useState([]);
+  const today = useToday();
 
   // Month of the most recent record (falls back to the current month)
   const lastRecord = weather?.length ? weather[weather.length - 1] : null;
-  const month = new Date(lastRecord?.createdAt || Date.now()).toLocaleDateString('en-US', { month: 'long' });
+  const monthDate = lastRecord?.createdAt ? new Date(lastRecord.createdAt) : today;
+  const month = monthDate ? monthDate.toLocaleDateString('en-US', { month: 'long' }) : '';
 
   useEffect(() => {
     const fetchData = async () => {

@@ -55,7 +55,7 @@ return (
                         <div className="flex w-[280px] relative items-center justify-between h-10 border-b border-gray-400">
                             <span className="flex flex-1 justify-center text-lightText"><AiOutlineUser size={22}/></span>
                             <input 
-                            className="w-[230px] text-lightText bg-transparent h-10 outline-none" 
+                            className="w-[230px] text-lightText bg-transparent h-10 outline-hidden" 
                             type="text" 
                             placeholder="Enter Your Name"
                             value={user.userName} 
@@ -66,7 +66,7 @@ return (
                         <div className="flex w-[280px] relative items-center justify-between h-10 border-b border-gray-400">
                             <span className="flex flex-1 justify-center text-lightText"><AiOutlineMail size={22}/></span>
                             <input 
-                            className="w-[230px] text-lightText bg-transparent h-10 outline-none" 
+                            className="w-[230px] text-lightText bg-transparent h-10 outline-hidden" 
                             type="email" 
                             value={user.email} 
                             onChange={inputHandel} 
@@ -76,7 +76,7 @@ return (
                         <div className="flex w-[280px] relative items-center justify-between h-10 border-b border-gray-400">
                             <span className="flex flex-1 justify-center text-lightText"><RiLockPasswordLine size={22}/></span>
                             <input 
-                            className="w-[230px] text-lightText bg-transparent h-10 outline-none" 
+                            className="w-[230px] text-lightText bg-transparent h-10 outline-hidden" 
                             type="password" 
                             placeholder="Password"
                             value={user.password} 
@@ -87,7 +87,7 @@ return (
                         <div className="flex w-[280px] relative items-center justify-between h-10 border-b border-gray-400">
                             <span className="flex flex-1 justify-center text-lightText"><RiLockPasswordLine size={22}/></span>
                             <input 
-                            className="w-[230px] text-lightText bg-transparent h-10 outline-none" 
+                            className="w-[230px] text-lightText bg-transparent h-10 outline-hidden" 
                             type="password" 
                             value={user.confirmPassword} 
                             onChange={inputHandel} 
@@ -95,14 +95,14 @@ return (
                             placeholder="Confirm Password" />
                         </div>
                         <div className="flex w-[280px] relative items-center gap-3 ml-4">
-                            <input className=" text-lightText bg-transparent h-5 outline-none" type="checkbox" name=""  />
+                            <input className=" text-lightText bg-transparent h-5 outline-hidden" type="checkbox" name=""  />
                             <span className="text-sm underline text-gray-400">Terms and Conditions</span>
                         </div>
                         <div className="flex item-center justify-center h-8 rounded-md cursor-pointer active:bg-teal-950 w-[280px] bg-teal-900">
-                            <input className="text-lightText text-lg font-semibold bg-transparent outline-none cursor-pointer" type="submit" value='SIGN UP' />
+                            <input className="text-lightText text-lg font-semibold bg-transparent outline-hidden cursor-pointer" type="submit" value='SIGN UP' />
                         </div>
                         <div className="flex justify-center items-center" >
-                            <p className="text-xs tracking-wide text-lightText">You have an account &nbsp; <Link href='/login' passHref><span className="underline cursor-pointer">Sign in</span></Link>  </p>
+                            <p className="text-xs tracking-wide text-lightText">You have an account &nbsp; <Link href='/login' className="underline cursor-pointer">Sign in</Link>  </p>
                         </div>
                     </form>
                 </div>

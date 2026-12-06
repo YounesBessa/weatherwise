@@ -8,13 +8,14 @@ import { decodedToken } from '../action/verifyToken'
 import { findUser } from '../action/user'
 import { currentWeather } from '../action/weather'
 import { getGeoLocation } from '../gioLocation/location'
+import { useToday } from './lib/useToday'
 
 function MainHome() {
 
   const [username, setusername] = useState('')
   const [weather , setWeather] = useState('')
   const [location, setLocation] = useState(null)
-  const [now, setNow] = useState(null)
+  const now = useToday()
 
   useEffect(() => {
     async function fetchData() {
@@ -34,7 +35,6 @@ function MainHome() {
 
     fetchData();
     getGeoLocation().then(setLocation);
-    setNow(new Date());
   }, []);
   
 
@@ -57,7 +57,7 @@ function MainHome() {
               </div>
             )}
             <div className='flex items-center justify-center pt-8'>
-              <Image src={logo} priority height={150} width={150} alt="Logo" />
+              <Image src={logo} preload height={150} width={150} alt="Logo" />
             </div>
             <div className='flex justify-between items-center pt-12 ml-3'>
             <div className='flex flex-col gap-1'>
