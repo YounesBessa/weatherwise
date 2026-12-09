@@ -2,7 +2,7 @@
 
 A smart-home climate monitor: a small Wi-Fi sensor measures your room's temperature, humidity and light every minute, and a web dashboard shows them live and keeps the history.
 
-<!-- DEMO: https://... -->
+**Live demo:** https://weatherwise.demo.younesbessa.com (demo account in “Run it locally”, data resets nightly)
 
 ![WeatherWise dashboard](docs/screenshots/main.png)
 
