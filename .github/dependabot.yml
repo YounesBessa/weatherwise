@@ -22,6 +22,10 @@ updates:
     directories: ["/api", "/client"]
     schedule:
       interval: "monthly"
+    ignore:
+      # Node LTS moves are done by hand
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
