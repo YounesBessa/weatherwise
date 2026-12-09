@@ -1,5 +1,5 @@
 # Builds the static export, then serves it with nginx.
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 ARG NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1
 ARG NEXT_PUBLIC_DEMO=
